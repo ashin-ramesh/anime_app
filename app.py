@@ -24,7 +24,7 @@ def normalize_level(level: str):
 JIKAN_BASE = "https://api.jikan.moe/v4"
 
 
-def jikan_get_json(url: str, params=None, timeout_s: int = 20):
+def jikan_get_json(url: str, params=None, timeout_s: int = 10):
     try:
         res = requests.get(url, params=params, timeout=timeout_s)
         if res.status_code == 429:
@@ -267,4 +267,5 @@ def api_match():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
