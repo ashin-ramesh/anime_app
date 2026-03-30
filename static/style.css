@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: radial-gradient(1000px 700px at 20% 0%, rgba(255, 122, 24, 0.22), transparent 55%),
+        radial-gradient(900px 700px at 100% 20%, rgba(120, 92, 255, 0.25), transparent 55%),
+        linear-gradient(135deg, #0f1022, #1f1c2c 45%, #2a1f3a);
+    color: #f5f7ff;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 18px 16px 28px;
+}
+
+h1 {
+    text-align: center;
+    margin: 8px 0 14px;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+}
+
+.quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+}
+
+.section-title {
+    font-weight: 650;
+    font-size: 13px;
+    color: rgba(245, 247, 255, 0.9);
+}
+
+.trait-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.trait {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    user-select: none;
+}
+
+.trait input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff7a18;
+}
+
+.select {
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.20);
+    color: #f5f7ff;
+    outline: none;
+}
+
+.primary {
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #ff7a18, #ff3d77);
+    color: white;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    box-shadow: 0 10px 30px rgba(255, 61, 119, 0.22);
+}
+
+.primary:active {
+    transform: translateY(1px);
+}
+
+.error {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 61, 119, 0.14);
+    border: 1px solid rgba(255, 61, 119, 0.25);
+    color: rgba(255, 235, 241, 0.96);
+}
+
+.card {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 16px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.card h2 {
+    margin: 10px 0 6px;
+    font-size: 18px;
+}
+
+.card p {
+    margin: 0;
+    opacity: 0.92;
+    line-height: 1.35;
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anime AI Matcher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>🎭 Anime AI Matcher</h1>
+
+<form method="POST" class="quiz">
+
+<label class="section-title">🌿 Vibe</label>
+<div class="trait-grid">
+    <label class="trait">
+        <input type="checkbox" name="traits" value="calm" {% if selected_traits and "calm" in selected_traits %}checked{% endif %} />
+        Calm / Chill
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="aggressive" {% if selected_traits and "aggressive" in selected_traits %}checked{% endif %} />
+        Aggressive
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="funny" {% if selected_traits and "funny" in selected_traits %}checked{% endif %} />
+        Funny
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="chaotic" {% if selected_traits and "chaotic" in selected_traits %}checked{% endif %} />
+        Chaotic
+    </label>
+</div>
+
+<label class="section-title" style="margin-top: 10px;">👥 Social Energy</label>
+<div class="trait-grid">
+    <label class="trait">
+        <input type="checkbox" name="traits" value="introvert" {% if selected_traits and "introvert" in selected_traits %}checked{% endif %} />
+        Introvert
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="extrovert" {% if selected_traits and "extrovert" in selected_traits %}checked{% endif %} />
+        Extrovert
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="leader" {% if selected_traits and "leader" in selected_traits %}checked{% endif %} />
+        Natural Leader
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="protective" {% if selected_traits and "protective" in selected_traits %}checked{% endif %} />
+        Protective
+    </label>
+</div>
+
+<label class="section-title" style="margin-top: 10px;">🧠 Mindset</label>
+<div class="trait-grid">
+    <label class="trait">
+        <input type="checkbox" name="traits" value="smart" {% if selected_traits and "smart" in selected_traits %}checked{% endif %} />
+        Smart / Strategic
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="emotional" {% if selected_traits and "emotional" in selected_traits %}checked{% endif %} />
+        Emotional / Soft
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="serious" {% if selected_traits and "serious" in selected_traits %}checked{% endif %} />
+        Serious
+    </label>
+    <label class="trait">
+        <input type="checkbox" name="traits" value="optimistic" {% if selected_traits and "optimistic" in selected_traits %}checked{% endif %} />
+        Optimistic
+    </label>
+</div>
+
+<label class="section-title" style="margin-top: 14px;">⚙️ Match Quality</label>
+<select name="level" class="select">
+    <option value="fast" {% if selected_level == "fast" %}selected{% endif %}>Fast (Quick)</option>
+    <option value="balanced" {% if selected_level == "balanced" %}selected{% endif %}>Balanced (Better)</option>
+    <option value="accurate" {% if selected_level == "accurate" %}selected{% endif %}>Accurate (More AI)</option>
+</select>
+
+<label class="section-title" style="margin-top: 12px;">🌌 Anime Verse (optional)</label>
+<input
+    type="text"
+    name="verse"
+    class="select"
+    placeholder="Eg: Naruto, One Piece, AOT..."
+    value="{% if selected_verse %}{{ selected_verse }}{% endif %}"
+/>
+
+<button type="submit" class="primary">Find My Character 🔥</button>
+
+</form>
+
+{% if error %}
+<div class="error">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if result %}
+<div class="card">
+
+{% if result.image %}
+<img src="{{ result.image }}" alt="{{ result.name }}" />
+{% endif %}
+<h2>{{ result.name }}</h2>
+
+<p>{{ explanation }}</p>
+
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
